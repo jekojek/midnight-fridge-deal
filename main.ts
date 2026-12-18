@@ -53,5 +53,13 @@ if (!/^At midnight the fridge /.test(text)) {
   console.error('gate fail: line must open on the midnight fridge scene');
   process.exit(1);
 }
+if (text.includes('  ')) {
+  console.error('gate fail: entry must not carry double spaces');
+  process.exit(1);
+}
+if (text !== text.trim()) {
+  console.error('gate fail: entry must not carry edge whitespace');
+  process.exit(1);
+}
 console.log(`entry.txt written: ${chars}/280 characters`);
 console.log(text);
